@@ -43,8 +43,9 @@
     gsap.ticker.add(t => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
     lenis.stop();
+    window.__lenis = lenis;
   }
-  const scrollTo = target => lenis ? lenis.scrollTo(target, { duration: 1.6, offset: 0 }) : $(target)?.scrollIntoView({ behavior: 'smooth' });
+  const scrollTo = target => window.liquidGo ? window.liquidGo(target) : lenis ? lenis.scrollTo(target, { duration: 1.6, offset: 0 }) : $(target)?.scrollIntoView({ behavior: 'smooth' });
   $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
     const id = a.getAttribute('href'); if (id.length < 2) return;
     e.preventDefault(); closeMenu(); scrollTo(id);
@@ -94,7 +95,8 @@
     i.complete ? done() : (i.addEventListener('load', done, { once: true }), i.addEventListener('error', done, { once: true }));
   });
   // прогресс зависит от времени, а не от количества кадров
-  const minTime = reduce ? 0 : 1.6, start = performance.now();
+  let quick = false; try { quick = sessionStorage.getItem('rodnichok-quick') === '1'; sessionStorage.removeItem('rodnichok-quick'); } catch (e) {}
+  const minTime = reduce ? 0 : quick ? .25 : 1.6, start = performance.now();
   let lastT = start;
   (function tick() {
     const nowT = performance.now(), dt = (nowT - lastT) / 1000; lastT = nowT;

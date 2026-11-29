@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@400;600;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/v2.css">
 </head>
 <body class="is-loading">
 
@@ -24,8 +25,11 @@
     <div class="loader__fill"><svg class="loader__wave" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 60 Q150 0 300 60 T600 60 T900 60 T1200 60 V120 H0Z"/></svg></div>
   </div>
   <div class="loader__count"><span>0</span>%</div>
-  <div class="loader__hint">наполняем…</div>
+  <div class="loader__hint" data-i18n="loader">наполняем…</div>
 </div>
+
+<!-- ============ жидкий переход между разделами ============ -->
+<div class="wipe" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="wipe__path"/></svg><img class="wipe__logo" src="assets/img/logo-white.png" alt=""></div>
 
 <!-- ============ курсор-капля и пузырьки ============ -->
 <canvas class="bubbles" aria-hidden="true"></canvas>
@@ -48,17 +52,25 @@
 <header class="header">
   <a href="#top" class="header__logo" aria-label="Родничок — на главную"><img src="assets/img/logo-white.png" alt="Родничок"></a>
   <nav class="header__nav" aria-label="Основное меню">
-    <a href="#products" data-cursor="Линейки">Продукция</a>
-    <a href="#journey" data-cursor="Путь">Путь капли</a>
-    <a href="#awards" data-cursor="Награды">Награды</a>
-    <a href="#factory" data-cursor="Завод">Производство</a>
-    <a href="#contact" data-cursor="Связь">Контакты</a>
+    <a href="#lab" data-i18n="nav.lab">Вкусы</a>
+    <a href="#products" data-i18n="nav.products">Линейки</a>
+    <a href="#catalog" data-i18n="nav.catalog">Каталог</a>
+    <a href="#awards" data-i18n="nav.awards">Награды</a>
+    <a href="#factory" data-i18n="nav.factory">Производство</a>
+    <a href="#contact" data-i18n="nav.contact">Контакты</a>
   </nav>
+  <div class="header__tools">
+    <button class="sound" aria-pressed="false" data-cursor-i18n="cur.sound" aria-label="Звук воды"><i></i><i></i><i></i><i></i></button>
+    <div class="lang" role="group" aria-label="Язык">
+      <button data-lang="ru">RU</button><button data-lang="tj">TJ</button><button data-lang="en">EN</button>
+    </div>
+  </div>
   <a href="tel:+992928420088" class="header__phone btn-liquid magnetic"><span>+992 92 842 00 88</span></a>
   <button class="header__burger" aria-label="Меню" aria-expanded="false"><i></i><i></i></button>
 </header>
 <div class="mobile-menu" aria-hidden="true">
-  <a href="#products">Продукция</a><a href="#journey">Путь капли</a><a href="#awards">Награды</a><a href="#factory">Производство</a><a href="#contact">Контакты</a>
+  <a href="#lab" data-i18n="nav.lab">Вкусы</a><a href="#products" data-i18n="nav.products">Линейки</a><a href="#catalog" data-i18n="nav.catalog">Каталог</a><a href="#awards" data-i18n="nav.awards">Награды</a><a href="#factory" data-i18n="nav.factory">Производство</a><a href="#contact" data-i18n="nav.contact">Контакты</a>
+  <div class="lang lang--mobile"><button data-lang="ru">RU</button><button data-lang="tj">TJ</button><button data-lang="en">EN</button></div>
   <a class="mobile-menu__phone" href="tel:+992928420088">+992 92 842 00 88</a>
 </div>
 
@@ -69,40 +81,61 @@
   <canvas class="hero__water" aria-hidden="true"></canvas>
   <div class="hero__rays" aria-hidden="true"></div>
   <div class="hero__inner">
-    <p class="hero__kicker"><span class="dot"></span> ООО «Шарбати Мева» · Палас, Таджикистан</p>
+    <p class="hero__kicker"><span class="dot"></span> <span data-i18n="hero.kicker">ООО «Шарбати Мева» · Палас, Таджикистан</span></p>
     <div class="hero__blob" data-cursor="Родничок 6 л">
       <img src="assets/img/hero-6l.webp" alt="Питьевая вода «Родничок» 6 литров" fetchpriority="high">
     </div>
     <h1 class="hero__title" aria-label="Родничок"><span class="split-chars">Родничок</span></h1>
     <div class="hero__bottom">
-      <p class="hero__lead">Чистота гор в каждой капле. Вода, соки, лимонады и консервация, созданные под солнцем Таджикистана.</p>
-      <a href="#products" class="hero__scroll" data-cursor="Вниз"><span>Листайте</span><i></i></a>
+      <p class="hero__lead" data-i18n="hero.lead">Чистота гор в каждой капле. Вода, соки, лимонады и консервация, созданные под солнцем Таджикистана.</p>
+      <a href="#lab" class="hero__scroll" data-cursor-i18n="cur.down"><span data-i18n="hero.scroll">Листайте</span><i></i></a>
     </div>
   </div>
 </section>
 
 <!-- ============ MARQUEE: две перекрещенные ленты ============ -->
 <section class="ribbons" aria-hidden="true">
-  <div class="ribbon ribbon--a"><div class="ribbon__track">
+  <div class="ribbon ribbon--a"><div class="ribbon__track" data-i18n="rib.a">
     <span>Вода</span><b>✦</b><span>Соки</span><b>✦</b><span>Лимонады</span><b>✦</b><span>Нектары</span><b>✦</b><span>Консервация</span><b>✦</b>
   </div></div>
-  <div class="ribbon ribbon--b"><div class="ribbon__track">
+  <div class="ribbon ribbon--b"><div class="ribbon__track" data-i18n="rib.b">
     <span>Фрукты, солнце и ничего больше</span><b>●</b><span>Качество говорит само за себя</span><b>●</b>
   </div></div>
 </section>
 
-<!-- ============ МАНИФЕСТ: текст проявляется при прокрутке ============ -->
+<!-- ============ МАНИФЕСТ ============ -->
 <section class="manifest">
-  <p class="manifest__label">— О нас</p>
-  <p class="manifest__text reveal-words">
+  <p class="manifest__label" data-i18n="man.label">— О нас</p>
+  <p class="manifest__text reveal-words" data-i18n="man.text">
     Мы берём воду <span class="pill"><img src="assets/img/water.webp" alt=""></span> чистую, как горный родник, и фрукты <span class="pill"><img src="assets/img/fructo.webp" alt=""></span> налитые солнцем Согда. Ничего лишнего: <em>без концентратов</em>, с заботой о каждой бутылке <span class="pill"><img src="assets/img/vd.webp" alt=""></span> и каждой банке <span class="pill"><img src="assets/img/konservy.webp" alt=""></span> — от источника до вашего стола.
   </p>
 </section>
 
-<!-- ============ ПРОДУКЦИЯ: горизонтальный скролл с перетеканием цвета ============ -->
+<!-- ============ 3D-ЛАБОРАТОРИЯ ВКУСОВ (Three.js) ============ -->
+<section class="lab" id="lab">
+  <canvas class="lab__canvas" aria-hidden="true"></canvas>
+  <div class="lab__ui">
+    <div class="lab__top">
+      <p class="section-label" data-i18n="lab.label">— Лаборатория вкуса</p>
+      <p class="lab__count"><b>01</b> / 06</p>
+    </div>
+    <div class="lab__info">
+      <p class="lab__line"></p>
+      <h2 class="lab__name"></h2>
+      <p class="lab__desc"></p>
+      <ul class="lab__facts"></ul>
+    </div>
+    <ol class="lab__list"></ol>
+    <div class="lab__track"><i class="lab__progress"></i></div>
+    <p class="lab__hint"><span class="lab__hand">↔</span> <span data-i18n="lab.hint">Потяните бутылку, чтобы покрутить</span></p>
+  </div>
+  <div class="lab__loading" data-i18n="lab.loading">Загружаем 3D…</div>
+</section>
+
+<!-- ============ ПРОДУКЦИЯ: горизонтальный скролл ============ -->
 <section class="lines" id="products">
   <div class="lines__head">
-    <p class="lines__label">— Наши линейки</p>
+    <p class="lines__label" data-i18n="lines.label">— Наши линейки</p>
     <div class="lines__progress"><i></i></div>
   </div>
   <div class="lines__track">
@@ -111,20 +144,20 @@
       <div class="line__text">
         <span class="line__num">01</span>
         <h2 class="line__title">Родничок</h2>
-        <p class="line__sub">Питьевая очищенная столовая вода</p>
-        <p class="line__desc">Негазированная вода для всей семьи: от компактной бутылки в спортзал до шестилитровой бутыли для кухни.</p>
-        <ul class="chips"><li>0,5 л</li><li>1 л</li><li>1,5 л</li><li>6 л</li><li>Спорт</li><li>Спорт-Актив</li></ul>
+        <p class="line__sub" data-i18n="l1.sub">Питьевая очищенная столовая вода</p>
+        <p class="line__desc" data-i18n="l1.desc">Негазированная вода для всей семьи: от компактной бутылки в спортзал до шестилитровой бутыли для кухни.</p>
+        <ul class="chips" data-i18n="l1.chips"><li>0,5 л</li><li>1 л</li><li>1,5 л</li><li>6 л</li><li>Спорт</li><li>Спорт-Актив</li></ul>
       </div>
-      <figure class="line__media" data-cursor="Вода"><div class="line__img"><img src="assets/img/water.webp" alt="Линейка воды «Родничок»" loading="lazy"></div></figure>
+      <figure class="line__media" data-cursor="Родничок"><div class="line__img"><img src="assets/img/water.webp" alt="Линейка воды «Родничок»" loading="lazy"></div></figure>
     </article>
 
     <article class="line" data-bg="#f39a2b" data-fg="#2b1300" data-accent="#fff2d6">
       <div class="line__text">
         <span class="line__num">02</span>
         <h2 class="line__title">Fructo</h2>
-        <p class="line__sub">Фруктовый сок · 750 мл</p>
-        <p class="line__desc">Сок без концентратов, с витамином C. «Фрукты, солнце и ничего больше!» — написано прямо на крышке.</p>
-        <ul class="chips"><li>Гранат</li><li>Персик</li><li>Абрикос</li><li>Мультифрукт</li></ul>
+        <p class="line__sub" data-i18n="l2.sub">Фруктовый сок · 750 мл</p>
+        <p class="line__desc" data-i18n="l2.desc">Сок без концентратов, с витамином C. «Фрукты, солнце и ничего больше!» — написано прямо на крышке.</p>
+        <ul class="chips" data-i18n="l2.chips"><li>Гранат</li><li>Персик</li><li>Абрикос</li><li>Мультифрукт</li></ul>
       </div>
       <figure class="line__media" data-cursor="Fructo"><div class="line__img"><img src="assets/img/fructo.webp" alt="Соки Fructo" loading="lazy"></div></figure>
     </article>
@@ -133,20 +166,20 @@
       <div class="line__text">
         <span class="line__num">03</span>
         <h2 class="line__title">Вкус детства</h2>
-        <p class="line__sub">Сильногазированный лимонад</p>
-        <p class="line__desc">Хрустальное стекло, яркие пузырьки и тот самый вкус, который помнят с детства.</p>
-        <ul class="chips"><li>Мохито-клубника</li><li>Яблоко</li><li>Мохито</li><li>Апельсин</li><li>Гранат</li></ul>
+        <p class="line__sub" data-i18n="l3.sub">Сильногазированный лимонад</p>
+        <p class="line__desc" data-i18n="l3.desc">Хрустальное стекло, яркие пузырьки и тот самый вкус, который помнят с детства.</p>
+        <ul class="chips" data-i18n="l3.chips"><li>Мохито-клубника</li><li>Яблоко</li><li>Мохито</li><li>Апельсин</li><li>Гранат</li></ul>
       </div>
-      <figure class="line__media" data-cursor="Лимонады"><div class="line__img"><img src="assets/img/vkus-detstva.webp" alt="Лимонады «Вкус детства»" loading="lazy"></div></figure>
+      <figure class="line__media" data-cursor="Вкус детства"><div class="line__img"><img src="assets/img/vkus-detstva.webp" alt="Лимонады «Вкус детства»" loading="lazy"></div></figure>
     </article>
 
     <article class="line" data-bg="#111214" data-fg="#f4f4f4" data-accent="#9be15d">
       <div class="line__text">
         <span class="line__num">04</span>
         <h2 class="line__title">VD</h2>
-        <p class="line__sub">«Вкус детства» в новом формате</p>
-        <p class="line__desc">Дерзкий дизайн, удобная бутылка и шесть вкусов для тех, кто всегда в движении.</p>
-        <ul class="chips"><li>Мохито клубничный</li><li>Яблоко</li><li>Мохито</li><li>Апельсин</li><li>Гранат</li><li>Груша</li></ul>
+        <p class="line__sub" data-i18n="l4.sub">«Вкус детства» в новом формате</p>
+        <p class="line__desc" data-i18n="l4.desc">Дерзкий дизайн, удобная бутылка и шесть вкусов для тех, кто всегда в движении.</p>
+        <ul class="chips" data-i18n="l4.chips"><li>Мохито клубничный</li><li>Яблоко</li><li>Мохито</li><li>Апельсин</li><li>Гранат</li><li>Груша</li></ul>
       </div>
       <figure class="line__media" data-cursor="VD"><div class="line__img"><img src="assets/img/vd.webp" alt="Лимонады VD" loading="lazy"></div></figure>
     </article>
@@ -155,108 +188,136 @@
       <div class="line__text">
         <span class="line__num">05</span>
         <h2 class="line__title">Солнечная долина</h2>
-        <p class="line__sub">Соки и нектары в кувшинах</p>
-        <p class="line__desc">Семь вкусов в узнаваемом стеклянном кувшине с ручкой, чтобы ставить на стол.</p>
-        <ul class="chips"><li>Яблоко</li><li>Гранат</li><li>Мультифрукт</li><li>Банан-клубника</li><li>Абрикос</li><li>Вишня</li><li>Персик</li></ul>
+        <p class="line__sub" data-i18n="l5.sub">Соки и нектары в кувшинах</p>
+        <p class="line__desc" data-i18n="l5.desc">Семь вкусов в узнаваемом стеклянном кувшине с ручкой, чтобы ставить на стол.</p>
+        <ul class="chips" data-i18n="l5.chips"><li>Яблоко</li><li>Гранат</li><li>Мультифрукт</li><li>Банан-клубника</li><li>Абрикос</li><li>Вишня</li><li>Персик</li></ul>
       </div>
-      <figure class="line__media line__media--wide" data-cursor="Долина"><div class="line__img"><img src="assets/img/solnechnaya-dolina.webp" alt="Соки «Солнечная долина»" loading="lazy"></div></figure>
+      <figure class="line__media line__media--wide" data-cursor="Солнечная долина"><div class="line__img"><img src="assets/img/solnechnaya-dolina.webp" alt="Соки «Солнечная долина»" loading="lazy"></div></figure>
     </article>
 
     <article class="line" data-bg="#b3261e" data-fg="#fff3ec" data-accent="#7ed957">
       <div class="line__text">
         <span class="line__num">06</span>
-        <h2 class="line__title">Консервация</h2>
-        <p class="line__sub">Овощи по домашним рецептам</p>
-        <p class="line__desc">Хрустящие корнишоны, сочные томаты и острая аджика, как из бабушкиного погреба.</p>
-        <ul class="chips"><li>Аджика жгучая</li><li>Томаты черри и корнишоны</li><li>Корнишоны</li><li>Ассорти</li><li>Огурцы маринованные</li><li>Помидоры в собственном соку</li></ul>
+        <h2 class="line__title" data-i18n="l6.title">Консервация</h2>
+        <p class="line__sub" data-i18n="l6.sub">Овощи по домашним рецептам</p>
+        <p class="line__desc" data-i18n="l6.desc">Хрустящие корнишоны, сочные томаты и острая аджика, как из бабушкиного погреба.</p>
+        <ul class="chips" data-i18n="l6.chips"><li>Аджика жгучая</li><li>Томаты черри и корнишоны</li><li>Корнишоны</li><li>Ассорти</li><li>Огурцы маринованные</li><li>Помидоры в собственном соку</li></ul>
       </div>
-      <figure class="line__media" data-cursor="Консервы"><div class="line__img"><img src="assets/img/konservy.webp" alt="Консервация «Родничок»" loading="lazy"></div></figure>
+      <figure class="line__media" data-cursor="Консервация"><div class="line__img"><img src="assets/img/konservy.webp" alt="Консервация «Родничок»" loading="lazy"></div></figure>
     </article>
 
   </div>
 </section>
 
-<!-- ============ ПУТЬ КАПЛИ: SVG-путь рисуется, капля стекает ============ -->
+<!-- ============ ПУТЬ КАПЛИ ============ -->
 <section class="journey" id="journey">
   <div class="journey__head">
-    <p class="section-label">— Путь капли</p>
-    <h2 class="section-title split-lines">От горного источника<br>до вашего стола</h2>
+    <p class="section-label" data-i18n="jr.label">— Путь капли</p>
+    <h2 class="section-title split-lines" data-i18n="jr.title">От горного источника<br>до вашего стола</h2>
   </div>
   <div class="journey__body">
     <svg class="journey__svg" aria-hidden="true"><path class="journey__track"/><path class="journey__line"/></svg>
     <div class="journey__drop" aria-hidden="true"><svg viewBox="0 0 40 52"><path d="M20 0C20 0 0 24 0 34a20 18 0 0 0 40 0C40 24 20 0 20 0z"/><ellipse cx="13" cy="33" rx="4" ry="7" fill="#fff" opacity=".55"/></svg></div>
-
     <ol class="steps">
-      <li class="step"><span class="step__n">01</span><h3>Источник</h3><p>Всё начинается с чистой воды. Горы Таджикистана — наше главное богатство.</p></li>
-      <li class="step"><span class="step__n">02</span><h3>Очистка</h3><p>Многоступенчатая очистка превращает воду в питьевую столовую воду «Родничок».</p></li>
-      <li class="step"><span class="step__n">03</span><h3>Солнце и фрукты</h3><p>Абрикосы, персики, гранаты и овощи из плодородной Согдийской долины.</p></li>
-      <li class="step"><span class="step__n">04</span><h3>Розлив</h3><p>Вода в ПЭТ, соки и лимонады в стекло. Каждая бутылка и банка под контролем.</p></li>
-      <li class="step"><span class="step__n">05</span><h3>На ваш стол</h3><p>От Паласа до магазинов по всей стране: свежо, вкусно и по-честному.</p></li>
+      <li class="step"><span class="step__n">01</span><h3 data-i18n="s1.t">Источник</h3><p data-i18n="s1.p">Всё начинается с чистой воды. Горы Таджикистана — наше главное богатство.</p></li>
+      <li class="step"><span class="step__n">02</span><h3 data-i18n="s2.t">Очистка</h3><p data-i18n="s2.p">Многоступенчатая очистка превращает воду в питьевую столовую воду «Родничок».</p></li>
+      <li class="step"><span class="step__n">03</span><h3 data-i18n="s3.t">Солнце и фрукты</h3><p data-i18n="s3.p">Абрикосы, персики, гранаты и овощи из плодородной Согдийской долины.</p></li>
+      <li class="step"><span class="step__n">04</span><h3 data-i18n="s4.t">Розлив</h3><p data-i18n="s4.p">Вода в ПЭТ, соки и лимонады в стекло. Каждая бутылка и банка под контролем.</p></li>
+      <li class="step"><span class="step__n">05</span><h3 data-i18n="s5.t">На ваш стол</h3><p data-i18n="s5.p">От Паласа до магазинов по всей стране: свежо, вкусно и по-честному.</p></li>
     </ol>
   </div>
 </section>
 
-<!-- ============ ЦИФРЫ: «одометр» ============ -->
+<!-- ============ ЦИФРЫ ============ -->
 <section class="stats">
-  <div class="stat"><div class="odo" data-to="6"></div><p>брендовых линеек</p></div>
-  <div class="stat"><div class="odo" data-to="35" data-suffix="+"></div><p>вкусов и видов продукции</p></div>
-  <div class="stat"><div class="odo" data-to="2022"></div><p>«Бренд года» Таджикистана</p></div>
-  <div class="stat"><div class="odo" data-to="100" data-suffix="%"></div><p>сок без концентратов в Fructo</p></div>
+  <div class="stat"><div class="odo" data-to="6"></div><p data-i18n="st.1">брендовых линеек</p></div>
+  <div class="stat"><div class="odo" data-to="35" data-suffix="+"></div><p data-i18n="st.2">вкусов и видов продукции</p></div>
+  <div class="stat"><div class="odo" data-to="2022"></div><p data-i18n="st.3">«Бренд года» Таджикистана</p></div>
+  <div class="stat"><div class="odo" data-to="100" data-suffix="%"></div><p data-i18n="st.4">сок без концентратов в Fructo</p></div>
 </section>
 
-<!-- ============ НАГРАДЫ: колода раскрывается веером + 3D-наклон ============ -->
+<!-- ============ НАГРАДЫ ============ -->
 <section class="awards" id="awards">
   <div class="awards__head">
-    <p class="section-label">— Признание</p>
-    <h2 class="section-title split-lines">Бренд года.<br>Пик славы.</h2>
+    <p class="section-label" data-i18n="aw.label">— Признание</p>
+    <h2 class="section-title split-lines" data-i18n="aw.title">Бренд года.<br>Пик славы.</h2>
   </div>
   <div class="awards__deck">
-    <figure class="award" data-cursor="Смотреть">
+    <figure class="award" data-cursor-i18n="cur.view">
       <div class="award__card"><img src="assets/img/award-certificate.webp" alt="Шаҳодатнома «Бренди сол – 2022»" loading="lazy"><i class="award__sheen"></i></div>
-      <figcaption><b>Бренди сол — 2022</b>Шаҳодатнома за первое место. Министерство экономического развития и торговли РТ, 2023</figcaption>
+      <figcaption><b>Бренди сол — 2022</b><span data-i18n="aw.1">Шаҳодатнома за первое место. Министерство экономического развития и торговли РТ, 2023</span></figcaption>
     </figure>
-    <figure class="award" data-cursor="Смотреть">
+    <figure class="award" data-cursor-i18n="cur.view">
       <div class="award__card"><img src="assets/img/award-trophy.webp" alt="Кубок «Brand of the Year 2022 — Peak of Glory»" loading="lazy"><i class="award__sheen"></i></div>
-      <figcaption><b>Peak of Glory</b>Кубок «Brand of the Year 2022» — Куллаи шараф</figcaption>
+      <figcaption><b>Peak of Glory</b><span data-i18n="aw.2">Кубок «Brand of the Year 2022» — Куллаи шараф</span></figcaption>
     </figure>
-    <figure class="award" data-cursor="Смотреть">
+    <figure class="award" data-cursor-i18n="cur.view">
       <div class="award__card"><img src="assets/img/award-siposnoma.webp" alt="Сипоснома ООО «Шарбати Мева»" loading="lazy"><i class="award__sheen"></i></div>
-      <figcaption><b>Сипоснома</b>За вклад в развитие пищевой промышленности Согдийской области. Худжанд, 2023</figcaption>
+      <figcaption><b>Сипоснома</b><span data-i18n="aw.3">За вклад в развитие пищевой промышленности Согдийской области. Худжанд, 2023</span></figcaption>
     </figure>
   </div>
 </section>
 
-<!-- ============ ПРОИЗВОДСТВО: окно раскрывается на весь экран ============ -->
+<!-- ============ ПРОИЗВОДСТВО ============ -->
 <section class="factory" id="factory">
   <div class="factory__stage">
     <div class="factory__media"><img src="assets/img/factory.webp" alt="Производство ООО «Шарбати Мева» в Паласе"></div>
     <div class="factory__copy">
-      <p class="section-label">— Производство</p>
-      <h2 class="factory__title">Сделано<br>в Паласе</h2>
-      <p class="factory__text">Собственное производство ООО «Шарбати Мева»: розлив воды, соков и лимонадов, консервирование овощей. Открыты для дистрибьюторов, магазинов и HoReCa.</p>
+      <p class="section-label" data-i18n="fc.label">— Производство</p>
+      <h2 class="factory__title" data-i18n="fc.title">Сделано<br>в Паласе</h2>
+      <p class="factory__text" data-i18n="fc.text">Собственное производство ООО «Шарбати Мева»: розлив воды, соков и лимонадов, консервирование овощей. Открыты для дистрибьюторов, магазинов и HoReCa.</p>
     </div>
   </div>
 </section>
 
+<!-- ============ КАТАЛОГ + ЗАЯВКА ============ -->
+<section class="catalog" id="catalog">
+  <div class="catalog__head">
+    <div>
+      <p class="section-label" data-i18n="ct.label">— Каталог для бизнеса</p>
+      <h2 class="section-title split-lines" data-i18n="ct.title">Соберите заявку<br>за минуту</h2>
+    </div>
+    <p class="catalog__lead" data-i18n="ct.lead">Отметьте нужные позиции, и заявка уйдёт нам в WhatsApp. Менеджер перезвонит, уточнит объёмы и цены.</p>
+  </div>
+  <div class="filters" role="tablist"></div>
+  <div class="grid"></div>
+</section>
+
 <!-- ============ КОНТАКТЫ ============ -->
 <section class="contact" id="contact">
-  <p class="section-label">— Сотрудничество</p>
-  <h2 class="contact__title"><span class="split-chars">Давайте</span><br><span class="split-chars">наполним</span><br><span class="split-chars outline">полки</span></h2>
+  <p class="section-label" data-i18n="cn.label">— Сотрудничество</p>
+  <h2 class="contact__title"><span class="split-chars" data-i18n="cn.w1">Давайте</span><br><span class="split-chars" data-i18n="cn.w2">наполним</span><br><span class="split-chars outline" data-i18n="cn.w3">полки</span></h2>
   <div class="contact__grid">
-    <a class="contact__phone" href="tel:+992928420088" data-cursor="Позвонить">+992 92 842 00 88</a>
+    <a class="contact__phone" href="tel:+992928420088" data-cursor-i18n="cur.call">+992 92 842 00 88</a>
     <div class="contact__actions">
-      <a class="btn-liquid btn-liquid--big magnetic" href="tel:+992928420088"><span>Позвонить</span></a>
+      <a class="btn-liquid btn-liquid--big magnetic" href="tel:+992928420088"><span data-i18n="cn.call">Позвонить</span></a>
       <a class="btn-liquid btn-liquid--big btn-liquid--ghost magnetic" href="https://wa.me/992928420088" target="_blank" rel="noopener"><span>WhatsApp</span></a>
     </div>
     <dl class="contact__info">
-      <div><dt>Компания</dt><dd>ООО «Шарбати Мева»</dd></div>
-      <div><dt>Бренд</dt><dd>«Родничок»</dd></div>
-      <div><dt>Адрес</dt><dd>Палас, Таджикистан</dd></div>
+      <div><dt data-i18n="cn.company">Компания</dt><dd data-i18n="cn.companyv">ООО «Шарбати Мева»</dd></div>
+      <div><dt data-i18n="cn.brand">Бренд</dt><dd data-i18n="cn.brandv">«Родничок»</dd></div>
+      <div><dt data-i18n="cn.addr">Адрес</dt><dd data-i18n="cn.addrv">Палас, Таджикистан</dd></div>
     </dl>
   </div>
 </section>
 
 </main>
+
+<!-- ============ заявка (плавающая) ============ -->
+<div class="order" aria-live="polite">
+  <button class="order__bar">
+    <span class="order__drop"><b class="order__count">0</b></span>
+    <span class="order__text" data-i18n="or.bar">Позиций в заявке</span>
+    <span class="order__open" data-i18n="or.open">Открыть</span>
+  </button>
+  <div class="order__panel">
+    <div class="order__head"><b data-i18n="or.title">Ваша заявка</b><button class="order__close" aria-label="Закрыть">×</button></div>
+    <ul class="order__list"></ul>
+    <label class="order__field"><span data-i18n="or.name">Имя или компания</span><input class="order__name" autocomplete="organization"></label>
+    <label class="order__field"><span data-i18n="or.city">Город</span><input class="order__city" autocomplete="address-level2"></label>
+    <a class="btn-liquid order__send" target="_blank" rel="noopener" href="https://wa.me/992928420088"><span data-i18n="or.send">Отправить в WhatsApp</span></a>
+  </div>
+</div>
 
 <footer class="footer">
   <svg class="footer__waves" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
@@ -264,15 +325,19 @@
   </svg>
   <div class="footer__inner">
     <img class="footer__logo" src="assets/img/logo-white.png" alt="Родничок">
-    <p>© <span class="year"></span> ООО «Шарбати Мева». Вода, соки, лимонады и консервация.</p>
-    <a href="#top" class="footer__top magnetic" data-cursor="Наверх">↑</a>
+    <p>© <span class="year"></span> <span data-i18n="ft.text">ООО «Шарбати Мева». Вода, соки, лимонады и консервация.</span></p>
+    <a href="#top" class="footer__top magnetic" data-cursor-i18n="cur.top">↑</a>
   </div>
 </footer>
 
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/Flip.min.js"></script>
 <script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/js/i18n.js"></script>
 <script src="assets/js/water.js"></script>
 <script src="assets/js/main.js"></script>
+<script src="assets/js/lab3d.js"></script>
+<script src="assets/js/v2.js"></script>
 </body>
 </html>
